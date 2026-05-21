@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triagem de Dislexia</title>
+<style>
+:root {
+  --navy: #1a3a5c;
+  --navy-light: #244f7d;
+  --gold: #c9982a;
+  --gold-light: #e8b84b;
+  --cream: #f8f5f0;
+  --white: #ffffff;
+  --green: #2a6b47;
+  --green-light: #e8f5ee;
+  --amber: #c9650a;
+  --amber-light: #fff3e0;
+  --red-dark: #7b1d1d;
+  --red-light: #fdf0f0;
+  --text-dark: #1a202c;
+  --text-mid: #3d4a5c;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(26,58,92,0.10);
+  --shadow-sm: 0 2px 8px rgba(26,58,92,0.07);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Georgia','Times New Roman',serif; background: var(--cream); color: var(--text-dark); line-height: 1.7; }
+h1,h2,h3,h4 { font-family: 'Georgia',serif; line-height: 1.3; }
+.sans { font-family: 'Arial','Helvetica',sans-serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--navy); padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+}
+.nav-brand { color: var(--white); font-size: 1.05rem; font-weight: bold; letter-spacing: 0.01em; }
+.nav-brand span { color: var(--gold-light); }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-family: Arial,sans-serif; font-size: 0.85rem; letter-spacing: 0.03em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold-light); }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #0f2540 100%);
+  padding: 120px 2rem 80px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9982a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; max-width: 820px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block; background: rgba(201,152,42,0.18); color: var(--gold-light);
+  border: 1px solid rgba(201,152,42,0.35); padding: 0.35rem 1rem; border-radius: 20px;
+  font-family: Arial,sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.hero h1 { color: var(--white); font-size: clamp(1.8rem,4vw,2.8rem); margin-bottom: 1rem; }
+.hero h1 em { color: var(--gold-light); font-style: normal; }
+.hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 640px; margin: 0 auto 2.5rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; border-radius: 8px;
+  font-family: Arial,sans-serif; font-size: 0.95rem; font-weight: bold;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(201,152,42,0.35); letter-spacing: 0.02em;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,152,42,0.45); }
+
+/* CONTAINER / SECTION */
+.container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 5rem 1.5rem; }
+section:nth-child(even) { background: var(--white); }
+.section-label { font-family: Arial,sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: bold; margin-bottom: 0.5rem; display: block; }
+.section-title { font-size: clamp(1.4rem,3vw,2rem); color: var(--navy); margin-bottom: 1rem; }
+.section-desc { color: var(--text-mid); font-size: 1rem; max-width: 720px; margin-bottom: 2.5rem; }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; }
+.card { background: var(--white); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card-icon { width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, var(--navy), var(--navy-light)); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.4rem; }
+.card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; }
+.card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+
+/* INFO / WARNING BOXES */
+.info-box { background: var(--green-light); border-left: 4px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1.2rem 1.5rem; margin: 1.5rem 0; }
+.info-box p { font-size: 0.95rem; color: #1a3d29; }
+.warning-box { background: var(--amber-light); border-left: 4px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1.2rem 1.5rem; margin: 1.5rem 0; }
+.warning-box p { font-size: 0.95rem; color: #5c3010; }
+
+/* TAG LIST */
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tag { background: var(--cream); color: var(--navy); border: 1px solid var(--border); border-radius: 20px; padding: 0.3rem 0.9rem; font-family: Arial,sans-serif; font-size: 0.82rem; }
+
+/* DSM-5 CRITERIA BOX */
+.dsm-box {
+  background: var(--white); border: 2px solid var(--navy); border-radius: var(--radius);
+  padding: 1.8rem; margin: 1.5rem 0;
+}
+.dsm-box h4 { color: var(--navy); font-size: 1rem; margin-bottom: 1rem; font-family: Arial,sans-serif; letter-spacing: 0.02em; }
+.dsm-criterio {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem;
+}
+.dsm-criterio:last-child { border-bottom: none; }
+.dsm-letra {
+  min-width: 36px; height: 36px; border-radius: 50%;
+  background: var(--navy); color: var(--white);
+  font-family: Arial,sans-serif; font-size: 0.88rem; font-weight: bold;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.dsm-texto { color: var(--text-mid); line-height: 1.6; }
+.dsm-texto strong { color: var(--navy); }
+
+/* COMORBIDITY */
+.comor-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.comor-item { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.2rem 1.5rem; align-items: start; }
+.comor-item:hover { border-color: var(--navy); }
+.comor-label { font-weight: bold; color: var(--navy); font-size: 0.95rem; }
+.comor-desc { font-size: 0.9rem; color: var(--text-mid); }
+@media (max-width: 640px) { .comor-item { grid-template-columns: 1fr; } }
+
+/* CHECKLIST PAGE */
+#page-checklist { display: none; }
+#page-report { display: none; }
+.checklist-wrap { min-height: 100vh; padding-top: 80px; background: var(--cream); }
+.checklist-header { background: var(--navy); color: var(--white); padding: 2.5rem 1.5rem 2rem; text-align: center; }
+.checklist-header h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.checklist-header p { color: rgba(255,255,255,0.72); font-size: 0.95rem; }
+
+/* PROGRESS */
+.progress-bar-wrap { background: var(--white); padding: 1rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 64px; z-index: 50; }
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-family: Arial,sans-serif; font-size: 0.82rem; color: var(--text-muted); }
+.progress-track { height: 6px; background: var(--border); border-radius: 3px; }
+.progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+
+/* ID FIELDS */
+.id-fields { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin: 2rem auto; max-width: 760px; box-shadow: var(--shadow-sm); }
+.id-fields h3 { color: var(--navy); margin-bottom: 1.2rem; font-size: 1.1rem; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.field-group label { font-family: Arial,sans-serif; font-size: 0.82rem; color: var(--text-mid); font-weight: bold; letter-spacing: 0.02em; }
+.field-group input, .field-group select { padding: 0.6rem 0.85rem; border: 1.5px solid var(--border); border-radius: 6px; font-family: Arial,sans-serif; font-size: 0.9rem; color: var(--text-dark); background: var(--white); transition: border-color 0.2s; }
+.field-group input:focus, .field-group select:focus { outline: none; border-color: var(--navy); }
+
+/* DOMAIN SECTION */
+.domain-section { max-width: 760px; margin: 2rem auto; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.domain-header { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%); padding: 1.2rem 1.8rem; display: flex; align-items: center; gap: 1rem; }
+.domain-number { width: 36px; height: 36px; border-radius: 50%; background: rgba(201,152,42,0.22); color: var(--gold-light); font-family: Arial,sans-serif; font-size: 0.95rem; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.domain-title { color: var(--white); font-size: 1rem; font-weight: bold; }
+.domain-subtitle { color: rgba(255,255,255,0.65); font-size: 0.82rem; font-family: Arial,sans-serif; }
+
+/* QUESTION ROW */
+.question-list { padding: 0.5rem 0; }
+.question-row { padding: 1rem 1.8rem; border-bottom: 1px solid #f0f4f8; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; transition: background 0.15s; }
+.question-row:hover { background: #fafbfc; }
+.question-row:last-child { border-bottom: none; }
+.question-text { font-size: 0.93rem; color: var(--text-dark); }
+.q-num { font-family: Arial,sans-serif; font-size: 0.75rem; color: var(--text-muted); margin-right: 0.4rem; font-weight: bold; }
+.options { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.opt-btn { padding: 0.35rem 0.75rem; border-radius: 20px; border: 1.5px solid var(--border); background: var(--white); font-family: Arial,sans-serif; font-size: 0.78rem; cursor: pointer; transition: all 0.15s; color: var(--text-muted); white-space: nowrap; }
+.opt-btn:hover { border-color: var(--navy); color: var(--navy); }
+.opt-btn.sel-2 { background: var(--green); border-color: var(--green); color: var(--white); }
+.opt-btn.sel-1 { background: #e8a424; border-color: #e8a424; color: var(--white); }
+.opt-btn.sel-0 { background: #718096; border-color: #718096; color: var(--white); }
+@media (max-width: 560px) { .question-row { grid-template-columns: 1fr; } .options { justify-content: flex-start; } }
+
+/* SUBMIT */
+.submit-area { max-width: 760px; margin: 2rem auto 4rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.submit-area p { font-family: Arial,sans-serif; font-size: 0.85rem; color: var(--text-muted); }
+.btn-submit { background: var(--gold); color: var(--navy); border: none; padding: 1rem 3rem; border-radius: 8px; font-family: Arial,sans-serif; font-size: 1rem; font-weight: bold; cursor: pointer; letter-spacing: 0.02em; box-shadow: 0 4px 16px rgba(201,152,42,0.35); transition: all 0.2s; }
+.btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.unanswered-msg { font-family: Arial,sans-serif; font-size: 0.85rem; color: var(--amber); display: none; }
+
+/* REPORT PAGE */
+.report-wrap { min-height: 100vh; padding-top: 80px; background: var(--cream); }
+.report-actions { max-width: 900px; margin: 2rem auto 0; padding: 0 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.btn-action { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1.4rem; border-radius: 7px; font-family: Arial,sans-serif; font-size: 0.85rem; font-weight: bold; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-navy:hover { background: var(--navy-light); }
+.btn-outline { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
+.btn-outline:hover { background: var(--cream); }
+.btn-back { background: none; color: var(--text-muted); border: 1.5px solid var(--border); }
+.btn-back:hover { background: var(--white); }
+
+#report-body { max-width: 900px; margin: 1.5rem auto 4rem; padding: 0 1.5rem; }
+.report-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden; }
+.report-card-header { padding: 1.2rem 1.8rem; background: var(--navy); display: flex; align-items: center; gap: 0.75rem; }
+.report-card-header h3 { color: var(--white); font-size: 1rem; }
+.rch-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(201,152,42,0.25); color: var(--gold-light); font-family: Arial,sans-serif; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.report-card-body { padding: 1.8rem; }
+
+/* ID TABLE */
+.id-table { width: 100%; font-family: Arial,sans-serif; font-size: 0.9rem; border-collapse: collapse; }
+.id-table td { padding: 0.5rem 0.25rem; }
+.id-table td:first-child { color: var(--text-muted); width: 140px; font-size: 0.82rem; }
+.id-table td:last-child { color: var(--text-dark); font-weight: bold; }
+
+/* SCORE */
+.score-main { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.score-circle { width: 100px; height: 100px; border-radius: 50%; border: 6px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.score-circle .sc-num { font-size: 1.8rem; font-weight: bold; color: var(--navy); line-height: 1; }
+.score-circle .sc-max { font-family: Arial,sans-serif; font-size: 0.75rem; color: var(--text-muted); }
+.score-details { flex: 1; }
+.score-pct { font-size: 1.5rem; font-weight: bold; color: var(--navy); }
+.score-level-badge { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 20px; font-family: Arial,sans-serif; font-size: 0.8rem; font-weight: bold; margin-top: 0.4rem; margin-bottom: 0.5rem; }
+.score-level-desc { font-size: 0.88rem; color: var(--text-mid); }
+
+/* DOMAIN BARS */
+.domain-bars { display: flex; flex-direction: column; gap: 1rem; }
+.dbar-label { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-family: Arial,sans-serif; font-size: 0.85rem; }
+.dbar-name { color: var(--text-dark); }
+.dbar-score { color: var(--text-muted); font-size: 0.8rem; }
+.dbar-track { height: 10px; background: var(--border); border-radius: 5px; }
+.dbar-fill { height: 100%; border-radius: 5px; transition: width 0.8s ease; }
+
+/* DSM-5 REPORT */
+.dsm-report-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.dsm-report-item:last-child { border-bottom: none; }
+.dsm-badge { min-width: 80px; padding: 0.25rem 0.7rem; border-radius: 20px; font-family: Arial,sans-serif; font-size: 0.75rem; font-weight: bold; text-align: center; }
+.dsm-met { background: #ecfdf5; color: #065f46; }
+.dsm-partial { background: #fffbeb; color: #92400e; }
+.dsm-not { background: #f3f4f6; color: #4b5563; }
+.dsm-report-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; }
+
+/* PARECER */
+.parecer-box { border-radius: var(--radius-sm); padding: 1.5rem; margin-bottom: 1.5rem; border: 1.5px solid; }
+.parecer-title { font-size: 1rem; font-weight: bold; margin-bottom: 0.75rem; }
+.parecer-text { font-size: 0.95rem; line-height: 1.8; }
+
+/* INDICATORS */
+.ind-section { margin-bottom: 1.2rem; }
+.ind-section h4 { font-family: Arial,sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.7rem; }
+.ind-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.ind-item { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--text-dark); padding: 0.4rem 0; border-bottom: 1px solid #f0f4f8; }
+.ind-item:last-child { border-bottom: none; }
+.ind-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.dot-sim { background: var(--green); }
+.dot-as { background: #e8a424; }
+.ind-domain { font-family: Arial,sans-serif; font-size: 0.72rem; color: var(--text-muted); margin-left: auto; white-space: nowrap; padding-left: 0.5rem; }
+
+/* RECOMMENDATIONS */
+.rec-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.rec-item { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.93rem; color: var(--text-dark); }
+.rec-num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: Arial,sans-serif; font-size: 0.8rem; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* REFERENCES */
+.ref-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.ref-item { font-size: 0.85rem; color: var(--text-muted); padding-left: 1.2rem; text-indent: -1.2rem; line-height: 1.6; }
+
+.report-footer { max-width: 900px; margin: 0 auto 3rem; padding: 0 1.5rem; font-family: Arial,sans-serif; font-size: 0.78rem; color: var(--text-muted); text-align: center; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+
+@media print {
+  nav, .report-actions, .report-footer { display: none !important; }
+  body { background: white; }
+  .report-wrap { padding-top: 0; }
+  #report-body { margin-top: 0; }
+  .report-card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+  .btn-action { display: none; }
+  @page { margin: 2cm; }
+}
+
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.footnote { font-family: Arial,sans-serif; font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Dislexia <span>·</span> Instrumento de Triagem</div>
+  <div class="nav-links" id="nav-links">
+    <a href="#o-que-e">O que é</a>
+    <a href="#dsm5">Critérios DSM-5</a>
+    <a href="#comorbidades">Comorbidades</a>
+    <a href="#sobre-instrumento">Instrumento</a>
+    <a href="#" onclick="iniciarChecklist(); return false;" style="color:var(--gold-light); font-weight:bold;">Iniciar Avaliação</a>
+  </div>
+</nav>
+
+<!-- PAGE: INFORMAÇÕES -->
+<div id="page-info">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Instrumento de Triagem Profissional</div>
+    <h1><em>Dislexia</em> — Triagem Psicopedagógica</h1>
+    <p>Checklist interativo com 50 indicadores em 7 domínios. Fundamentado nos critérios do DSM-5, na ABD e na evidência científica nacional e internacional.</p>
+    <button class="btn-primary" onclick="iniciarChecklist()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Iniciar Avaliação
+    </button>
+  </div>
+</section>
+
+<!-- O QUE É DISLEXIA -->
+<section id="o-que-e">
+  <div class="container">
+    <span class="section-label">Fundamentos</span>
+    <h2 class="section-title">O que é Dislexia?</h2>
+    <p class="section-desc">A Dislexia é um Transtorno Específico de Aprendizagem de origem neurobiológica, caracterizado por dificuldades no reconhecimento preciso e fluente de palavras, na decodificação e na soletração, que não se explicam por déficit intelectual, falta de instrução ou problemas sensoriais.</p>
+
+    <div class="info-box">
+      <p><strong>Definição (IDA / ABD):</strong> "A Dislexia é uma dificuldade de aprendizagem de natureza neurológica. É caracterizada pela dificuldade com a fluência correta na leitura e por dificuldade na habilidade de decodificação e soletração. Essas dificuldades tipicamente resultam de um déficit no componente fonológico da linguagem que é inesperado em relação às outras habilidades cognitivas consideradas e à instrução escolar." (Lyon, Shaywitz & Shaywitz, 2003)</p>
+    </div>
+
+    <div class="card-grid" style="margin-top:2rem;">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Origem Neurobiológica</h3>
+        <p>Estudos de neuroimagem mostram padrões atípicos de ativação nas regiões temporo-parietais e occipito-temporais do hemisfério esquerdo — áreas responsáveis pelo processamento fonológico e pelo reconhecimento visual de palavras.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔤</div>
+        <h3>Déficit Fonológico Central</h3>
+        <p>O principal mecanismo subjacente é a dificuldade em segmentar, manipular e representar os sons da fala — habilidade essencial para mapear sons em letras e letras em sons (rota fonológica da leitura).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Prevalência</h3>
+        <p>Afeta entre 5% e 17% da população em idade escolar, sendo o transtorno de aprendizagem mais prevalente. Acomete igualmente meninos e meninas, embora meninos sejam mais frequentemente encaminhados para avaliação.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Não é Falta de Esforço</h3>
+        <p>A dislexia não decorre de falta de motivação, preguiça, baixa inteligência ou problemas visuais. Pessoas com dislexia frequentemente demonstram inteligência média ou superior, com potencial para alto desempenho em outras áreas.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="color:var(--navy); margin-bottom:1rem; font-size:1.15rem;">Sinais Observados com Frequência</h3>
+    <div class="tag-list">
+      <span class="tag">Leitura lenta e silabada</span>
+      <span class="tag">Troca de letras (b/d, p/q)</span>
+      <span class="tag">Omissão de letras e sílabas</span>
+      <span class="tag">Dificuldade em rimar</span>
+      <span class="tag">Erros ortográficos persistentes</span>
+      <span class="tag">Dificuldade em copiar do quadro</span>
+      <span class="tag">Leitura oral hesitante</span>
+      <span class="tag">Compreensão oral muito superior à leitora</span>
+      <span class="tag">Dificuldade em sequências (meses, tabuada)</span>
+      <span class="tag">Nomeação lenta de figuras e letras</span>
+      <span class="tag">Fadiga em tarefas de leitura</span>
+      <span class="tag">Resistência a ler em voz alta</span>
+      <span class="tag">Escrita muito aquém da expressão oral</span>
+      <span class="tag">Dificuldade em dividir palavras em sílabas</span>
+      <span class="tag">Confusão em palavras com sons semelhantes</span>
+    </div>
+
+    <div class="warning-box mt-2">
+      <p><strong>⚠️ Importante:</strong> A dislexia não é homogênea — o perfil varia entre indivíduos. Crianças com inteligência elevada podem compensar parcialmente as dificuldades por anos, recebendo diagnóstico tardio. A ausência de dificuldades ortográficas grosseiras não exclui dislexia, especialmente em leitores compensados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRITÉRIOS DSM-5 -->
+<section id="dsm5" style="background:var(--white);">
+  <div class="container">
+    <span class="section-label">Diagnóstico</span>
+    <h2 class="section-title">Critérios Diagnósticos — DSM-5</h2>
+    <p class="section-desc">O DSM-5 classifica a Dislexia como <strong>Transtorno Específico de Aprendizagem com prejuízo na leitura</strong> (código 315.00). O diagnóstico requer o preenchimento dos 4 critérios abaixo:</p>
+
+    <div class="dsm-box">
+      <h4>CRITÉRIOS DIAGNÓSTICOS (APA, 2013)</h4>
+      <div class="dsm-criterio">
+        <div class="dsm-letra">A</div>
+        <div class="dsm-texto">
+          <strong>Dificuldades de aprendizagem persistentes por ≥ 6 meses</strong>, apesar de intervenções direcionadas, manifestando-se por pelo menos 1 dos seguintes sintomas na leitura:
+          <ul style="margin-top:0.6rem; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <li><strong>A1 —</strong> Leitura de palavras <strong>imprecisa ou lenta e com esforço</strong> (lê palavras de forma incorreta ou hesitante, frequentemente adivinha; dificuldade em soletrar).</li>
+            <li><strong>A2 —</strong> Dificuldade em <strong>compreender o significado</strong> do que é lido (pode ler com precisão, mas não compreende sequências, relações ou inferências).</li>
+            <li><strong>A3 —</strong> Dificuldades com <strong>ortografia</strong> (adiciona, omite ou substitui vogais ou consoantes).</li>
+            <li><strong>A4 —</strong> Dificuldades com a <strong>expressão escrita</strong> (múltiplos erros gramaticais, de pontuação; fraca organização do parágrafo).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dsm-criterio">
+        <div class="dsm-letra">B</div>
+        <div class="dsm-texto">
+          As habilidades acadêmicas afetadas estão <strong>substancialmente abaixo do esperado</strong> para a idade cronológica, causando <strong>interferência significativa</strong> no desempenho acadêmico, profissional ou nas atividades cotidianas, confirmada por medidas padronizadas e avaliação clínica.
+        </div>
+      </div>
+      <div class="dsm-criterio">
+        <div class="dsm-letra">C</div>
+        <div class="dsm-texto">
+          As dificuldades de aprendizagem <strong>têm início na idade escolar</strong>, mas podem não se manifestar completamente até que as demandas superem as capacidades limitadas do indivíduo (podendo surgir claramente em séries mais avançadas).
+        </div>
+      </div>
+      <div class="dsm-criterio">
+        <div class="dsm-letra">D</div>
+        <div class="dsm-texto">
+          As dificuldades de aprendizagem <strong>não são mais bem explicadas</strong> por deficiência intelectual, acuidade visual ou auditiva não corrigida, outros transtornos mentais ou neurológicos, adversidade psicossocial, falta de proficiência na língua de instrução ou instrução educacional inadequada.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Especificadores de gravidade (DSM-5):</strong> <strong>Leve</strong> — dificuldades em 1-2 áreas acadêmicas, com acomodações permite funcionamento adequado. <strong>Moderada</strong> — dificuldades marcantes em 1 ou mais áreas; necessita ensino especializado e intensivo. <strong>Grave</strong> — dificuldades graves em múltiplas áreas; impacto pervasivo, necessita ensino individualizado e intensivo por longo período.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMORBIDADES -->
+<section id="comorbidades">
+  <div class="container">
+    <span class="section-label">Coocorrência</span>
+    <h2 class="section-title">Transtornos que Frequentemente Coexistem</h2>
+    <p class="section-desc">A dislexia raramente ocorre de forma isolada. Estudos indicam que 40 a 60% dos indivíduos com dislexia apresentam pelo menos uma condição coexistente, o que pode mascarar o diagnóstico ou amplificar as dificuldades.</p>
+
+    <div class="comor-list">
+      <div class="comor-item">
+        <div class="comor-label">TDAH<br><span style="font-weight:normal; font-size:0.82rem; color:var(--text-muted)">Déficit de Atenção/Hiperatividade</span></div>
+        <div class="comor-desc">É a comorbidade mais frequente: estima-se que 25 a 40% das crianças com dislexia também apresentam TDAH. Ambos compartilham dificuldades no processamento de informações, mas têm origens distintas. A desatenção pode mascarar ou amplificar dificuldades de leitura (Willcutt et al., 2010).</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">Disortografia<br><span style="font-weight:normal; font-size:0.82rem; color:var(--text-muted)">Transtorno da Expressão Escrita</span></div>
+        <div class="comor-desc">Dificuldades específicas na ortografia e na expressão escrita frequentemente acompanham a dislexia. O indivíduo pode aprender a ler com intervenção, mas persistir com erros ortográficos ao escrever — especialmente em produções espontâneas sob pressão de tempo.</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">Discalculia<br><span style="font-weight:normal; font-size:0.82rem; color:var(--text-muted)">Transtorno da Aprendizagem em Matemática</span></div>
+        <div class="comor-desc">Cerca de 20 a 30% das pessoas com dislexia também apresentam discalculia. As dificuldades com sequências numéricas, tabuada e leitura de enunciados matemáticos criam um perfil complexo que requer avaliação multimodal (Geary, 2011).</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">Dispraxia / TDC<br><span style="font-weight:normal; font-size:0.82rem; color:var(--text-muted)">Transtorno do Desenvolvimento da Coordenação</span></div>
+        <div class="comor-desc">Dificuldades motoras finas — como caligrafia muito pobre, dificuldade em segurar o lápis, lentidão para copiar — podem coexistir com dislexia, dificultando ainda mais a expressão escrita e o desempenho em avaliações cronometradas.</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">Transtornos de Ansiedade</div>
+        <div class="comor-desc">A exposição crônica a fracassos escolares e situações vexatórias (como ser chamado para ler em voz alta) gera ansiedade de desempenho e fobia escolar. A ansiedade pode amplificar os erros de leitura e escrita, criando um ciclo difícil de romper sem suporte psicoeducacional.</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">Baixa Autoestima / Depressão</div>
+        <div class="comor-desc">O diagnóstico tardio e a falta de suporte adequado estão associados ao desenvolvimento de autoconceito acadêmico negativo, desmotivação e, em casos mais graves, depressão. Intervenção precoce reduz significativamente esses desfechos (Shaywitz et al., 2008).</div>
+      </div>
+      <div class="comor-item">
+        <div class="comor-label">AH/SD + Dislexia<br><span style="font-weight:normal; font-size:0.82rem; color:var(--text-muted)">Dupla Excepcionalidade</span></div>
+        <div class="comor-desc">Alunos com Altas Habilidades/Superdotação e dislexia ("twice-exceptional") são particularmente difíceis de identificar: o potencial cognitivo elevado compensa as dificuldades leitoras por anos, resultando em desempenho "médio" que não levanta suspeitas — até que as demandas escolares superem a capacidade de compensação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE O INSTRUMENTO -->
+<section id="sobre-instrumento" style="background:var(--white);">
+  <div class="container">
+    <span class="section-label">Orientações de Uso</span>
+    <h2 class="section-title">Sobre Este Instrumento</h2>
+    <p class="section-desc">Este checklist é um <strong>instrumento de triagem profissional</strong> — não de diagnóstico — para sinalização de indicadores de Dislexia em crianças e adolescentes em idade escolar.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Para quem se destina</h3>
+        <p>Psicopedagogos, psicólogos, professores, coordenadores pedagógicos, fonoaudiólogos e demais profissionais que acompanham crianças com dificuldades de leitura e escrita em contexto clínico ou educacional.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Como preencher</h3>
+        <p>Responda com base em observação sistemática. <strong>Sim</strong> = indicador presente e frequente. <strong>Às vezes</strong> = presente em parte ou em contextos específicos. <strong>Não</strong> = ausente ou raramente observado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>7 Domínios / 50 Itens</h3>
+        <p>O instrumento avalia: Leitura e Decodificação · Velocidade e Fluência Leitora · Compreensão Leitora · Escrita e Expressão Escrita · Processamento Fonológico · Memória e Processamento · Sinais Emocionais e Comportamentais.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <h3>O que gera</h3>
+        <p>Relatório com pontuação por domínio, mapeamento dos critérios A1-A4 do DSM-5, parecer narrativo fundamentado e recomendações de encaminhamento.</p>
+      </div>
+    </div>
+
+    <div class="warning-box mt-2">
+      <p><strong>⚠️ Limitação:</strong> Este instrumento é uma ferramenta de triagem e não substitui avaliação psicopedagógica ou psicológica formal. O diagnóstico de Dislexia requer avaliação multidisciplinar com instrumentos padronizados (TDE, PROLEC, TCLPP, provas de consciência fonológica, avaliação cognitiva), conforme Resolução CFP nº 09/2018.</p>
+    </div>
+
+    <div class="text-center mt-2" style="padding-top:1rem;">
+      <button class="btn-primary" onclick="iniciarChecklist()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Iniciar Preenchimento do Checklist
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--navy); color:rgba(255,255,255,0.55); text-align:center; padding:2rem 1.5rem; font-family:Arial,sans-serif; font-size:0.8rem;">
+  Instrumento de Triagem — Dislexia &nbsp;·&nbsp; Baseado nos critérios do DSM-5 e na evidência científica
+</footer>
+
+</div><!-- /page-info -->
+
+
+<!-- PAGE: CHECKLIST -->
+<div id="page-checklist">
+<div class="checklist-wrap">
+
+  <div class="checklist-header">
+    <h2>Checklist de Triagem — Dislexia</h2>
+    <p>Preencha todos os campos de identificação e responda cada indicador com base na sua observação da criança/estudante.</p>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <span id="progress-text">0 de 50 questões respondidas</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div style="max-width:760px; margin:0 auto; padding:0 1rem;">
+
+    <div class="id-fields">
+      <h3>Identificação</h3>
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Nome da Criança/Estudante</label>
+          <input type="text" id="f-nome" placeholder="Nome completo">
+        </div>
+        <div class="field-group">
+          <label>Idade</label>
+          <input type="text" id="f-idade" placeholder="Ex: 9 anos">
+        </div>
+        <div class="field-group">
+          <label>Ano / Série Escolar</label>
+          <input type="text" id="f-serie" placeholder="Ex: 4º ano EF">
+        </div>
+        <div class="field-group">
+          <label>Nome do Profissional Avaliador</label>
+          <input type="text" id="f-profissional" placeholder="Nome completo">
+        </div>
+        <div class="field-group">
+          <label>Função / Formação</label>
+          <input type="text" id="f-funcao" placeholder="Ex: Psicopedagoga">
+        </div>
+        <div class="field-group">
+          <label>Relação com a Criança</label>
+          <select id="f-relacao">
+            <option value="">Selecione...</option>
+            <option>Psicopedagogo(a)</option>
+            <option>Psicólogo(a)</option>
+            <option>Fonoaudiólogo(a)</option>
+            <option>Professor(a)</option>
+            <option>Coordenador(a) Pedagógico(a)</option>
+            <option>Neurologista / Pediatra</option>
+            <option>Familiar</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Data da Avaliação</label>
+          <input type="date" id="f-data">
+        </div>
+      </div>
+    </div>
+
+    <div id="checklist-form"></div>
+
+    <div class="submit-area">
+      <p id="unanswered-msg" class="unanswered-msg">⚠️ Ainda há questões sem resposta. Todas as 50 questões devem ser respondidas.</p>
+      <button class="btn-submit" id="btn-submit" onclick="gerarRelatorio()">Gerar Relatório de Triagem</button>
+      <p>O relatório será gerado com mapeamento dos critérios DSM-5 e parecer profissional.</p>
+    </div>
+
+  </div>
+</div>
+</div><!-- /page-checklist -->
+
+
+<!-- PAGE: REPORT -->
+<div id="page-report">
+<div class="report-wrap">
+
+  <div class="report-actions">
+    <button class="btn-action btn-back" onclick="voltarChecklist()">← Voltar</button>
+    <button class="btn-action btn-navy" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir / Salvar PDF
+    </button>
+    <button class="btn-action btn-outline" onclick="copiarRelatorio()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copiar Texto
+    </button>
+  </div>
+
+  <div id="report-body"></div>
+
+  <div class="report-footer">
+    Este relatório foi gerado pelo Instrumento de Triagem de Dislexia e constitui documento de caráter preliminar. Não substitui avaliação psicopedagógica ou psicológica formal. Data de geração: <span id="report-date-footer"></span>
+  </div>
+
+</div>
+</div><!-- /page-report -->
+
+
+<script>
+// ══════════════════════════════════════════
+// DADOS
+// ══════════════════════════════════════════
+const dominios = [
+  {
+    id: 'D1',
+    titulo: 'Leitura e Decodificação',
+    subtitulo: 'Precisão no reconhecimento e decodificação de palavras — Critério A1 DSM-5',
+    max: 16,
+    dsm: 'A1',
+    questoes: [
+      'Comete erros frequentes ao ler em voz alta: troca, omite ou adiciona letras e sílabas.',
+      'Lê palavras conhecidas de forma inconsistente — em uma leitura acerta, na seguinte erra a mesma palavra.',
+      'Apresenta dificuldade em decodificar palavras novas ou pouco familiares.',
+      'Confunde letras de forma visualmente similar: b/d, p/q, u/n, m/n.',
+      'Omite ou adiciona palavras ao ler frases e textos.',
+      'Demonstra esforço visivelmente excessivo para ler palavras consideradas simples para a série.',
+      'Perde o lugar na linha ao ler, precisando usar o dedo como guia com frequência.',
+      'Lê palavras com inversão de letras ou sílabas (ex.: "sol" como "los", "par" como "rap").'
+    ]
+  },
+  {
+    id: 'D2',
+    titulo: 'Velocidade e Fluência Leitora',
+    subtitulo: 'Automatização, ritmo e esforço na leitura — Critério A1 DSM-5',
+    max: 14,
+    dsm: 'A1',
+    questoes: [
+      'A leitura é notavelmente mais lenta do que o esperado para a faixa etária e série escolar.',
+      'Lê de forma silabada mesmo em textos considerados adequados para a série.',
+      'Não consegue automatizar a leitura — permanece lento(a) mesmo após exposição repetida ao mesmo texto.',
+      'Demonstra esforço físico visível ao ler (tensa o corpo, franze a testa, aponta cada palavra com o dedo).',
+      'A velocidade de leitura reduz significativamente à medida que o texto se alonga.',
+      'A leitura oral é marcada por hesitações, repetições e interrupções frequentes.',
+      'Ignora ou usa incorretamente sinais de pontuação durante a leitura em voz alta, comprometendo o ritmo.'
+    ]
+  },
+  {
+    id: 'D3',
+    titulo: 'Compreensão Leitora',
+    subtitulo: 'Extração de sentido do texto lido — Critério A2 DSM-5',
+    max: 12,
+    dsm: 'A2',
+    questoes: [
+      'Tem dificuldade em compreender o que leu, mesmo após releitura.',
+      'Consegue decodificar palavras, mas não retém o sentido das frases ou do texto como um todo.',
+      'Não consegue responder perguntas de interpretação sobre textos lidos de forma independente.',
+      'Apresenta compreensão oral muito superior à compreensão leitora (diferença expressiva entre os dois modos).',
+      'Dificuldade em identificar a ideia principal de um texto escrito.',
+      'Não consegue fazer inferências ou relacionar informações do texto lido com contextos conhecidos.'
+    ]
+  },
+  {
+    id: 'D4',
+    titulo: 'Escrita, Ortografia e Expressão Escrita',
+    subtitulo: 'Precisão ortográfica e qualidade da produção escrita — Critérios A3 e A4 DSM-5',
+    max: 16,
+    dsm: 'A3/A4',
+    questoes: [
+      'Apresenta erros ortográficos frequentes e persistentes, mesmo em palavras já trabalhadas em sala.',
+      'Omite letras ou sílabas ao escrever (ex.: "escola" → "ecola"; "trabalho" → "tabalho").',
+      'Realiza trocas de letras ao escrever (ex.: b/d/p/q, t/d, f/v, s/z, m/n, lh/lf).',
+      'A escrita espontânea é muito mais pobre em vocabulário e estrutura do que a expressão oral demonstrada.',
+      'Apresenta junção ou separação incorreta de palavras (ex.: "debaixo" → "de baixo"; "a gora" → "agora").',
+      'Dificuldade em copiar textos do quadro ou do livro com precisão e sem omissões.',
+      'A escrita manual é desorganizada: letras de tamanhos irregulares, linhas tortas, uso inconsistente de maiúsculas.',
+      'Texto escrito apresenta ausência ou uso incorreto e consistente de pontuação.'
+    ]
+  },
+  {
+    id: 'D5',
+    titulo: 'Processamento Fonológico',
+    subtitulo: 'Consciência, memória e fluência fonológica',
+    max: 14,
+    dsm: '—',
+    questoes: [
+      'Apresenta dificuldade em identificar e manipular sons dentro de palavras (ex.: segmentar, omitir, substituir fonemas).',
+      'Dificuldade em reconhecer ou produzir rimas.',
+      'Não consegue segmentar palavras em sílabas com facilidade e precisão.',
+      'Dificuldade em identificar o som inicial ou final de palavras isoladas.',
+      'Não consegue realizar tarefas de omissão de sílabas (ex.: "barco sem /bar/" = "co").',
+      'Dificuldade em memorizar e repetir sequências de sons: palavras longas, nomes próprios, palavras estrangeiras.',
+      'Confunde sons semelhantes na percepção auditiva ou na fala (ex.: /p/-/b/, /t/-/d/, /f/-/v/).'
+    ]
+  },
+  {
+    id: 'D6',
+    titulo: 'Memória de Trabalho e Processamento',
+    subtitulo: 'Retenção de informações verbais, nomeação e sequenciamento',
+    max: 14,
+    dsm: '—',
+    questoes: [
+      'Dificuldade em memorizar sequências: dias da semana, meses do ano, tabuada, alfabeto em ordem.',
+      'Dificuldade em seguir instruções com múltiplos passos quando apresentadas verbalmente.',
+      'Esquece com facilidade o que acabou de ler enquanto avança no texto.',
+      'Lentidão na nomeação rápida de figuras, cores, letras ou números (velocidade de nomeação reduzida).',
+      'Dificuldade em aprender nomes de pessoas, lugares, personagens ou termos novos.',
+      'Dificuldade em repetir frases longas ou pseudopalavras com precisão.',
+      'Confunde a sequência de letras dentro de palavras ao escrever (ex.: "prestar" → "perstar").'
+    ]
+  },
+  {
+    id: 'D7',
+    titulo: 'Sinais Emocionais, Comportamentais e Escolares',
+    subtitulo: 'Impacto funcional no contexto escolar e socioemocional — Critério B DSM-5',
+    max: 14,
+    dsm: 'B',
+    questoes: [
+      'Demonstra resistência ou recusa frequente em ler em voz alta na escola ou em contextos sociais.',
+      'Apresenta ansiedade, choro ou comportamentos de esquiva diante de atividades de leitura e escrita.',
+      'Autoestima rebaixada especificamente relacionada ao desempenho escolar.',
+      'Histórico de reforço escolar, reprovação ou acompanhamento especializado sem melhora expressiva.',
+      'Desempenho muito superior em atividades orais em comparação com as escritas.',
+      'Relata ou demonstra fadiga intensa após atividades que exigem leitura ou escrita prolongadas.',
+      'Rendimento escolar inconsistente: desempenho adequado em áreas que não dependem de leitura e muito abaixo nas que dependem.'
+    ]
+  }
+];
+
+const respostas = {};
+let totalQuestoes = 0;
+dominios.forEach(d => totalQuestoes += d.questoes.length);
+
+// ══════════════════════════════════════════
+// RENDERIZAR CHECKLIST
+// ══════════════════════════════════════════
+function renderChecklist() {
+  const container = document.getElementById('checklist-form');
+  let qGlobal = 0;
+  let html = '';
+
+  dominios.forEach((dom, di) => {
+    html += `
+    <div class="domain-section">
+      <div class="domain-header">
+        <div class="domain-number">${di + 1}</div>
+        <div>
+          <div class="domain-title">${dom.titulo}</div>
+          <div class="domain-subtitle">${dom.subtitulo}</div>
+        </div>
+      </div>
+      <div class="question-list">`;
+
+    dom.questoes.forEach((q, qi) => {
+      qGlobal++;
+      const qid = `${dom.id}_${qi}`;
+      html += `
+        <div class="question-row" id="qrow-${qid}">
+          <div class="question-text"><span class="q-num">${qGlobal}.</span>${q}</div>
+          <div class="options">
+            <button class="opt-btn" onclick="selResp('${qid}', 2, this)">Sim</button>
+            <button class="opt-btn" onclick="selResp('${qid}', 1, this)">Às vezes</button>
+            <button class="opt-btn" onclick="selResp('${qid}', 0, this)">Não</button>
+          </div>
+        </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function selResp(qid, val, btn) {
+  respostas[qid] = val;
+  const row = document.getElementById('qrow-' + qid);
+  row.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('sel-2','sel-1','sel-0'));
+  btn.classList.add('sel-' + val);
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(respostas).length;
+  const pct = Math.round((answered / totalQuestoes) * 100);
+  document.getElementById('progress-text').textContent = `${answered} de ${totalQuestoes} questões respondidas`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════
+// NAVEGAÇÃO
+// ══════════════════════════════════════════
+function iniciarChecklist() {
+  document.getElementById('page-info').style.display = 'none';
+  document.getElementById('page-checklist').style.display = 'block';
+  document.getElementById('page-report').style.display = 'none';
+  window.scrollTo(0, 0);
+  renderChecklist();
+  document.getElementById('f-data').value = new Date().toISOString().split('T')[0];
+}
+
+function voltarChecklist() {
+  document.getElementById('page-info').style.display = 'none';
+  document.getElementById('page-checklist').style.display = 'block';
+  document.getElementById('page-report').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════
+// GERAR RELATÓRIO
+// ══════════════════════════════════════════
+function gerarRelatorio() {
+  const answered = Object.keys(respostas).length;
+  if (answered < totalQuestoes) {
+    document.getElementById('unanswered-msg').style.display = 'block';
+    let found = false;
+    dominios.forEach(dom => {
+      dom.questoes.forEach((q, qi) => {
+        const qid = `${dom.id}_${qi}`;
+        if (!found && respostas[qid] === undefined) {
+          document.getElementById('qrow-' + qid).scrollIntoView({behavior:'smooth', block:'center'});
+          found = true;
+        }
+      });
+    });
+    return;
+  }
+  document.getElementById('unanswered-msg').style.display = 'none';
+
+  // Calcular pontuações
+  const domScores = {};
+  let totalScore = 0, totalMax = 0;
+
+  dominios.forEach(dom => {
+    let ds = 0;
+    dom.questoes.forEach((q, qi) => { ds += respostas[`${dom.id}_${qi}`] || 0; });
+    domScores[dom.id] = { score: ds, max: dom.max, pct: Math.round((ds / dom.max) * 100) };
+    totalScore += ds;
+    totalMax += dom.max;
+  });
+
+  const totalPct = Math.round((totalScore / totalMax) * 100);
+
+  // Nível geral
+  let level, levelColor, levelBg, parecerTitle;
+  if (totalPct <= 25) {
+    level = 'Sinais Ausentes ou Insuficientes';
+    levelColor = '#4b5563'; levelBg = '#f3f4f6';
+    parecerTitle = 'Ausência de Indicadores Significativos de Dislexia';
+  } else if (totalPct <= 40) {
+    level = 'Sinais Inconclusivos';
+    levelColor = '#92400e'; levelBg = '#fffbeb';
+    parecerTitle = 'Perfil Inconclusivo — Monitoramento Recomendado';
+  } else if (totalPct <= 59) {
+    level = 'Sinais Moderados';
+    levelColor = '#1e40af'; levelBg = '#eff6ff';
+    parecerTitle = 'Sinais Moderados — Avaliação Psicopedagógica Indicada';
+  } else if (totalPct <= 79) {
+    level = 'Sinais Expressivos';
+    levelColor = '#065f46'; levelBg = '#ecfdf5';
+    parecerTitle = 'Sinais Expressivos — Forte Indicação de Dislexia';
+  } else {
+    level = 'Sinais Muito Expressivos';
+    levelColor = '#7c3aed'; levelBg = '#f5f3ff';
+    parecerTitle = 'Sinais Muito Expressivos — Encaminhamento Prioritário';
+  }
+
+  // Identificação
+  const nome = document.getElementById('f-nome').value || '';
+  const idade = document.getElementById('f-idade').value || '';
+  const serie = document.getElementById('f-serie').value || '';
+  const profissional = document.getElementById('f-profissional').value || '';
+  const funcao = document.getElementById('f-funcao').value || '';
+  const relacao = document.getElementById('f-relacao').value || '';
+  const dataVal = document.getElementById('f-data').value;
+  const dataFmt = dataVal ? new Date(dataVal + 'T12:00:00').toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'}) : new Date().toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+
+  // Coleta de indicadores
+  const simItems = [], asVezesItems = [];
+  dominios.forEach(dom => {
+    dom.questoes.forEach((q, qi) => {
+      const v = respostas[`${dom.id}_${qi}`];
+      if (v === 2) simItems.push({ q, dom: dom.titulo });
+      else if (v === 1) asVezesItems.push({ q, dom: dom.titulo });
+    });
+  });
+
+  // Análise por domínio (texto)
+  function domAnalysis() {
+    const high = dominios.filter(d => domScores[d.id].pct >= 60);
+    const mid = dominios.filter(d => domScores[d.id].pct >= 40 && domScores[d.id].pct < 60);
+    let txt = '';
+    if (high.length > 0) txt += `Domínios com indicadores mais expressivos: <strong>${high.map(d => d.titulo).join(', ')}</strong>. `;
+    if (mid.length > 0) txt += `Com presença moderada: <strong>${mid.map(d => d.titulo).join(', ')}</strong>. `;
+    return txt;
+  }
+
+  // Mapeamento DSM-5
+  const d1pct = domScores['D1'].pct;
+  const d2pct = domScores['D2'].pct;
+  const d3pct = domScores['D3'].pct;
+  const d4pct = domScores['D4'].pct;
+  const d7pct = domScores['D7'].pct;
+
+  function dsmStatus(pct) {
+    if (pct >= 50) return { cls: 'dsm-met', txt: 'Indicado' };
+    if (pct >= 30) return { cls: 'dsm-partial', txt: 'Parcial' };
+    return { cls: 'dsm-not', txt: 'Não indicado' };
+  }
+
+  const a1status = dsmStatus(Math.max(d1pct, d2pct));
+  const a2status = dsmStatus(d3pct);
+  const a3status = dsmStatus(d4pct);
+  const a4status = dsmStatus(d4pct);
+  const bstatus = dsmStatus(d7pct);
+
+  const dsmHTML = `
+    <div class="dsm-report-item">
+      <div class="dsm-badge ${a1status.cls}">${a1status.txt}</div>
+      <div class="dsm-report-text"><strong>Critério A1 — Leitura imprecisa ou lenta:</strong> Domínios Leitura e Decodificação (${d1pct}%) e Velocidade/Fluência Leitora (${d2pct}%). Abrange erros na leitura de palavras, leitura silabada, lentidão e falta de automatização.</div>
+    </div>
+    <div class="dsm-report-item">
+      <div class="dsm-badge ${a2status.cls}">${a2status.txt}</div>
+      <div class="dsm-report-text"><strong>Critério A2 — Dificuldade de compreensão leitora:</strong> Domínio Compreensão Leitora (${d3pct}%). Abrange dificuldade em extrair sentido do texto, inferências e retenção de conteúdo lido.</div>
+    </div>
+    <div class="dsm-report-item">
+      <div class="dsm-badge ${a3status.cls}">${a3status.txt}</div>
+      <div class="dsm-report-text"><strong>Critério A3 — Dificuldades de ortografia:</strong> Domínio Escrita e Expressão Escrita (${d4pct}%). Abrange trocas, omissões, adições de letras e erros ortográficos persistentes.</div>
+    </div>
+    <div class="dsm-report-item">
+      <div class="dsm-badge ${a4status.cls}">${a4status.txt}</div>
+      <div class="dsm-report-text"><strong>Critério A4 — Dificuldades de expressão escrita:</strong> Domínio Escrita e Expressão Escrita (${d4pct}%). Abrange organização de texto, pontuação, gramática e discrepância entre produção oral e escrita.</div>
+    </div>
+    <div class="dsm-report-item">
+      <div class="dsm-badge ${bstatus.cls}">${bstatus.txt}</div>
+      <div class="dsm-report-text"><strong>Critério B — Interferência funcional significativa:</strong> Domínio Sinais Emocionais e Comportamentais (${d7pct}%). Indica impacto das dificuldades no desempenho acadêmico, no comportamento e na vida cotidiana.</div>
+    </div>
+  `;
+
+  // Parecer narrativo
+  function gerarParecer() {
+    const nomeTxt = nome !== '' ? `<strong>${nome}</strong>` : 'o(a) estudante avaliado(a)';
+
+    if (totalPct <= 25) {
+      return `Os dados coletados não apontam, neste momento, para indicadores expressivos de Dislexia. A pontuação total obtida foi de <strong>${totalScore} pontos de ${totalMax} possíveis (${totalPct}%)</strong>, situando-se abaixo do limiar de sinalização deste instrumento.
+
+Recomenda-se manter observação continuada do desempenho em leitura e escrita ao longo do desenvolvimento escolar. Caso as dificuldades se tornem mais evidentes com o avanço das demandas curriculares, retomar a avaliação. A Dislexia pode ser subestimada em crianças com alto potencial cognitivo que compensam as dificuldades por estratégias adaptativas.`;
+    }
+
+    if (totalPct <= 40) {
+      return `O perfil apresenta alguns indicadores que merecem atenção, embora ainda em frequência insuficiente para configurar padrão expressivo de Dislexia. A pontuação total foi de <strong>${totalScore} de ${totalMax} pontos (${totalPct}%)</strong>.
+
+${domAnalysis()}
+
+Este resultado inconclusivo pode refletir: (a) dificuldades ainda não plenamente manifestadas; (b) compensação ativa do estudante; (c) variação desenvolvimental normal que ainda não configura transtorno. Recomenda-se ampliar a observação, realizar entrevista com família e professores e considerar retestagem em 4 a 6 meses.`;
+    }
+
+    if (totalPct <= 59) {
+      return `O instrumento identificou número moderado de indicadores compatíveis com Dislexia. A pontuação obtida foi de <strong>${totalScore} de ${totalMax} pontos (${totalPct}%)</strong>, configurando perfil que justifica investigação aprofundada.
+
+${domAnalysis()}
+
+O perfil de ${nomeTxt} é consistente com o padrão descrito no DSM-5 para Transtorno Específico de Aprendizagem com prejuízo na leitura. A presença de dificuldades distribuídas por múltiplos domínios — especialmente decodificação, fluência e/ou ortografia — sugere alteração no processamento fonológico subjacente, mecanismo central da Dislexia.
+
+Este resultado justifica a realização de avaliação psicopedagógica formal com instrumentos padronizados (TDE, PROLEC-R, TCLPP, provas de consciência fonológica e velocidade de nomeação).`;
+    }
+
+    if (totalPct <= 79) {
+      return `O instrumento evidencia indicadores expressivos e consistentes com Dislexia. A pontuação obtida foi de <strong>${totalScore} de ${totalMax} pontos (${totalPct}%)</strong>, configurando padrão clinicamente relevante.
+
+${domAnalysis()}
+
+O perfil de ${nomeTxt} apresenta características que se alinham diretamente aos critérios diagnósticos do DSM-5 (APA, 2013): dificuldades persistentes em leitura precisa e/ou fluente, comprometimento da expressão escrita e/ou compreensão leitora, com impacto funcional significativo no desempenho escolar. O padrão se distribui por múltiplos domínios, reduzindo a possibilidade de interferência de fatores contextuais isolados.
+
+É fundamental investigar a possível coexistência de TDAH, ansiedade de desempenho ou outras condições, que são frequentes neste perfil e podem amplificar as dificuldades. Encaminhamento para avaliação multidisciplinar é fortemente indicado.`;
+    }
+
+    return `O instrumento aponta indicadores muito expressivos e altamente consistentes com Dislexia. A pontuação obtida foi de <strong>${totalScore} de ${totalMax} pontos (${totalPct}%)</strong>, representando um dos perfis mais robustos identificados por este instrumento.
+
+${domAnalysis()}
+
+O conjunto de indicadores de ${nomeTxt} cobre de forma ampla e consistente os critérios do DSM-5 para Transtorno Específico de Aprendizagem com prejuízo na leitura. A distribuição das dificuldades por múltiplos domínios — incluindo decodificação, fluência, compreensão, ortografia e processamento fonológico — configura o perfil característico da Dislexia, com comprometimento funcional evidente no contexto escolar.
+
+A ausência de identificação e intervenção adequadas neste estágio aumenta significativamente o risco de: (a) agravamento da defasagem acadêmica; (b) desenvolvimento de ansiedade de desempenho e recusa escolar; (c) impacto duradouro na autoestima e na trajetória educacional. <strong>Encaminhamento imediato para avaliação psicopedagógica e/ou psicológica formal é prioritário.</strong>`;
+  }
+
+  // Recomendações
+  function gerarRecomendacoes() {
+    const recs = [];
+    if (totalPct >= 41) {
+      recs.push('Encaminhar para avaliação psicopedagógica formal com aplicação de instrumentos padronizados: TDE (Teste de Desempenho Escolar), TCLPP (Teste de Competência de Leitura de Palavras e Pseudopalavras), provas de consciência fonológica e velocidade de nomeação.');
+      recs.push('Comunicar a família sobre os indicadores identificados, orientando sobre a natureza neurobiológica da Dislexia e a importância da intervenção precoce e especializada.');
+    }
+    if (totalPct >= 60) {
+      recs.push('Solicitar avaliação fonoaudiológica para investigação do processamento auditivo e fonológico, que sustenta diretamente as habilidades de leitura e escrita.');
+      recs.push('Comunicar a equipe escolar sobre a necessidade de adaptações: tempo adicional em avaliações, uso de recursos de tecnologia assistiva (leitores de texto, gravador), redução de atividades que dependam exclusivamente de leitura e escrita.');
+      recs.push('Investigar a possível coexistência de TDAH, ansiedade de desempenho, disortografia ou discalculia, que ocorrem com frequência elevada em pessoas com Dislexia.');
+    }
+    if (totalPct >= 80) {
+      recs.push('Providenciar laudo psicopedagógico formal para respaldar o direito a adaptações curriculares e condições especiais em avaliações, conforme Nota Técnica MEC nº 04/2014 e Lei Brasileira de Inclusão (Lei nº 13.146/2015).');
+    }
+    if (totalPct <= 40 && totalPct >= 26) {
+      recs.push('Ampliar observação sistemática em diferentes contextos por 3 a 6 meses, com registro formal das dificuldades observadas por professores e família.');
+      recs.push('Realizar entrevista estruturada com pais/responsáveis investigando: histórico familiar de dislexia, desenvolvimento da linguagem oral, início das dificuldades e resposta a intervenções anteriores.');
+      recs.push('Retomar a aplicação deste instrumento em 6 meses, incorporando novas observações e dados de desempenho escolar.');
+    }
+    if (totalPct <= 25) {
+      recs.push('Manter monitoramento do desempenho em leitura e escrita, especialmente com o aumento das demandas curriculares.');
+      recs.push('Retomar avaliação caso novas dificuldades sejam observadas em contextos de maior exigência escolar.');
+    }
+    recs.push('Registrar este instrumento no prontuário ou histórico escolar do estudante como documento de triagem preliminar, compondo o histórico de avaliações.');
+    return recs;
+  }
+
+  // ══════════════════════════════════════════
+  // MONTAR RELATÓRIO HTML
+  // ══════════════════════════════════════════
+  const recs = gerarRecomendacoes();
+  const parecer = gerarParecer();
+
+  const domBarRows = dominios.map(dom => {
+    const ds = domScores[dom.id];
+    let fillColor = '#1a3a5c';
+    if (ds.pct >= 60) fillColor = '#2a6b47';
+    else if (ds.pct >= 40) fillColor = '#1e40af';
+    else if (ds.pct >= 25) fillColor = '#92400e';
+    return `
+    <div class="dbar-row">
+      <div class="dbar-label">
+        <span class="dbar-name">${dom.titulo}</span>
+        <span class="dbar-score">${ds.score}/${ds.max} (${ds.pct}%)</span>
+      </div>
+      <div class="dbar-track">
+        <div class="dbar-fill" style="width:${ds.pct}%; background:${fillColor}"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const simListHTML = simItems.length > 0
+    ? simItems.map(i => `<div class="ind-item"><div class="ind-dot dot-sim"></div><div>${i.q}<span class="ind-domain">${i.dom}</span></div></div>`).join('')
+    : '<div class="ind-item" style="color:var(--text-muted)">Nenhum indicador marcado como "Sim".</div>';
+
+  const asVezesListHTML = asVezesItems.length > 0
+    ? asVezesItems.map(i => `<div class="ind-item"><div class="ind-dot dot-as"></div><div>${i.q}<span class="ind-domain">${i.dom}</span></div></div>`).join('')
+    : '<div class="ind-item" style="color:var(--text-muted)">Nenhum indicador marcado como "Às vezes".</div>';
+
+  const recsHTML = recs.map((r, i) => `<div class="rec-item"><div class="rec-num">${i+1}</div><div>${r}</div></div>`).join('');
+
+  const reportHTML = `
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">1</div><h3>Identificação</h3></div>
+    <div class="report-card-body">
+      <table class="id-table">
+        <tr><td>Estudante</td><td>${nome}</td></tr>
+        <tr><td>Idade</td><td>${idade} &nbsp;|&nbsp; ${serie}</td></tr>
+        <tr><td>Avaliador(a)</td><td>${profissional} — ${funcao}</td></tr>
+        <tr><td>Relação</td><td>${relacao}</td></tr>
+        <tr><td>Data</td><td>${dataFmt}</td></tr>
+        <tr><td>Instrumento</td><td>Checklist de Triagem de Dislexia (50 itens, 7 domínios)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">2</div><h3>Pontuação Geral</h3></div>
+    <div class="report-card-body">
+      <div class="score-main">
+        <div class="score-circle">
+          <div class="sc-num">${totalScore}</div>
+          <div class="sc-max">de ${totalMax} pts</div>
+        </div>
+        <div class="score-details">
+          <div class="score-pct">${totalPct}%</div>
+          <div><span class="score-level-badge" style="background:${levelBg}; color:${levelColor};">${level}</span></div>
+          <div class="score-level-desc sans">
+            <strong>Confirmados (Sim):</strong> ${simItems.length} de 50 &nbsp;·&nbsp;
+            <strong>Parciais (Às vezes):</strong> ${asVezesItems.length} de 50
+          </div>
+        </div>
+      </div>
+      <p class="sans" style="font-size:0.83rem; color:var(--text-muted); margin-top:0.5rem;">
+        <strong>Escala:</strong> Não = 0 pt &nbsp;|&nbsp; Às vezes = 1 pt &nbsp;|&nbsp; Sim = 2 pts &nbsp;|&nbsp; Total máximo = ${totalMax} pts
+      </p>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">3</div><h3>Pontuação por Domínio</h3></div>
+    <div class="report-card-body">
+      <div class="domain-bars">${domBarRows}</div>
+      <p class="footnote">Verde ≥60% · Azul 40–59% · Âmbar 25–39% · Escuro &lt;25%</p>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">4</div><h3>Mapeamento — Critérios DSM-5</h3></div>
+    <div class="report-card-body">
+      ${dsmHTML}
+      <p class="footnote" style="margin-top:1rem;">
+        <strong>Indicado</strong> = pontuação ≥50% no domínio correspondente &nbsp;|&nbsp;
+        <strong>Parcial</strong> = 30–49% &nbsp;|&nbsp;
+        <strong>Não indicado</strong> = &lt;30%. Este mapeamento é orientativo — o diagnóstico formal requer avaliação padronizada.
+      </p>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">5</div><h3>Parecer Profissional</h3></div>
+    <div class="report-card-body">
+      <div class="parecer-box" style="border-color:${levelColor}; background:${levelBg};">
+        <div class="parecer-title sans" style="color:${levelColor};">${parecerTitle}</div>
+        <div class="parecer-text">${parecer}</div>
+      </div>
+      <div class="warning-box">
+        <p class="sans" style="font-size:0.88rem;"><strong>⚖️ Caráter deste documento:</strong> Este relatório é resultado de instrumento de <em>triagem</em> e não constitui diagnóstico clínico. A confirmação de Dislexia requer avaliação psicopedagógica e/ou psicológica formal com instrumentos padronizados, conduzida por profissional habilitado, em conformidade com a Resolução CFP nº 09/2018.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">6</div><h3>Indicadores Identificados</h3></div>
+    <div class="report-card-body">
+      <div class="ind-section">
+        <h4>● Presentes com frequência — "Sim" (${simItems.length} indicadores)</h4>
+        <div class="ind-list">${simListHTML}</div>
+      </div>
+      <div class="ind-section" style="margin-top:1.5rem;">
+        <h4>◐ Presentes parcialmente — "Às vezes" (${asVezesItems.length} indicadores)</h4>
+        <div class="ind-list">${asVezesListHTML}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">7</div><h3>Recomendações</h3></div>
+    <div class="report-card-body">
+      <div class="rec-list">${recsHTML}</div>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-card-header"><div class="rch-num">8</div><h3>Referências Científicas e Legais</h3></div>
+    <div class="report-card-body">
+      <div class="ref-list">
+        <div class="ref-item">AMERICAN PSYCHIATRIC ASSOCIATION. (2013). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed.). Arlington: APA. [DSM-5]</div>
+        <div class="ref-item">ASSOCIAÇÃO BRASILEIRA DE DISLEXIA (ABD). <em>O que é Dislexia</em>. Disponível em: www.dislexia.org.br.</div>
+        <div class="ref-item">BRASIL. Lei nº 13.146, de 6 de julho de 2015. <em>Lei Brasileira de Inclusão da Pessoa com Deficiência</em>. Brasília: Presidência da República.</div>
+        <div class="ref-item">BRASIL. Ministério da Educação. <em>Nota Técnica nº 04/2014</em>. Orientações sobre documentação comprobatória de estudantes com deficiência. Brasília: MEC/SECADI/DPEE.</div>
+        <div class="ref-item">CAPELLINI, S. A.; GERMANO, G. D.; CUNHA, V. L. O. (2010). <em>Transtornos de Aprendizagem e Transtornos da Atenção</em>. Marília: FUNDEPE.</div>
+        <div class="ref-item">GEARY, D. C. (2011). Consequences, characteristics, and causes of mathematical learning disabilities and persistent low achievement in mathematics. <em>Journal of Developmental &amp; Behavioral Pediatrics</em>, 32(3), 250–263.</div>
+        <div class="ref-item">LYON, G. R.; SHAYWITZ, S. E.; SHAYWITZ, B. A. (2003). A definition of dyslexia. <em>Annals of Dyslexia</em>, 53, 1–14.</div>
+        <div class="ref-item">RAMUS, F. et al. (2003). Theories of developmental dyslexia: insights from a multiple case study of dyslexic adults. <em>Brain</em>, 126(4), 841–865.</div>
+        <div class="ref-item">SHAYWITZ, S. E. et al. (2008). Neural mechanisms in dyslexia. <em>Current Directions in Psychological Science</em>, 17(2), 141–145.</div>
+        <div class="ref-item">SNOWLING, M. J. (2000). <em>Dyslexia</em> (2nd ed.). Oxford: Blackwell.</div>
+        <div class="ref-item">STEIN, L. M. (1994). <em>TDE — Teste de Desempenho Escolar</em>. São Paulo: Casa do Psicólogo.</div>
+        <div class="ref-item">WILLCUTT, E. G. et al. (2010). Comorbidity of reading disability and attention-deficit/hyperactivity disorder. In T. Lombardino (Ed.), <em>Children with Reading Disabilities</em>. San Diego: Plural Publishing.</div>
+      </div>
+    </div>
+  </div>
+  `;
+
+  document.getElementById('report-body').innerHTML = reportHTML;
+  document.getElementById('report-date-footer').textContent = new Date().toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+
+  document.getElementById('page-info').style.display = 'none';
+  document.getElementById('page-checklist').style.display = 'none';
+  document.getElementById('page-report').style.display = 'block';
+  window.scrollTo(0, 0);
+
+  setTimeout(() => {
+    document.querySelectorAll('.dbar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => { el.style.width = w; }, 50);
+    });
+  }, 100);
+}
+
+function copiarRelatorio() {
+  const body = document.getElementById('report-body');
+  const text = body ? body.innerText : '';
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Relatório copiado para a área de transferência!');
+  }).catch(() => {
+    alert('Não foi possível copiar automaticamente. Use Ctrl+A e Ctrl+C na área do relatório.');
+  });
+}
+</script>
+</body>
+</html>
